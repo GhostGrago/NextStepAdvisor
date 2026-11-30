@@ -11,8 +11,7 @@ Gear.SLOTS={INVTYPE_HEAD={1},INVTYPE_NECK={2},INVTYPE_SHOULDER={3},INVTYPE_CHEST
  INVTYPE_RANGED={18},INVTYPE_RANGEDRIGHT={18},INVTYPE_THROWN={18}}
 Gear.SLOT_NAME={[1]="头部",[2]="颈部",[3]="肩部",[5]="胸部",[6]="腰部",[7]="腿部",[8]="脚",
  [9]="手腕",[10]="手",[11]="戒指",[12]="戒指",[13]="饰品",[14]="饰品",[15]="背部",[16]="主手",[17]="副手",[18]="远程"}
--- Hunter-usable item classes (game rules, not a weight table).
-local weapons={[0]=true,[1]=true,[2]=true,[3]=true,[6]=true,[7]=true,[8]=true,[10]=true,[13]=true,[15]=true,[16]=true,[18]=true}
+-- 0.7.0: usable item classes come from the player's class (C.CLASS_WEAPONS / C.CLASS_ARMOR).
 function Gear:Invalidate() self.cache={} end
 -- Only the entries for one item ID (GET_ITEM_INFO_RECEIVED).
 function Gear:InvalidateItem(id)
@@ -26,10 +25,17 @@ function Gear:Source()
  return "未加载 GearInsight：不显示装备估算"
 end
 function Gear:CanUse(cls,sub,loc)
- if cls==2 then return weapons[sub]==true end
+ local tok=C.PlayerClass()
+ local W=C.CLASS_WEAPONS[tok or ""] or C.CLASS_WEAPONS.HUNTER
+ local A=C.CLASS_ARMOR[tok or ""] or C.CLASS_ARMOR.HUNTER
+ if cls==2 then return W[sub]==true end
  if cls~=4 then return false end
  if loc=="INVTYPE_CLOAK" or loc=="INVTYPE_NECK" or loc=="INVTYPE_FINGER" or loc=="INVTYPE_TRINKET" then return true end
- return sub==0 or sub==1 or sub==2 or (sub==3 and C.Level()>=40)
+ if sub==0 then return true end
+ if sub==6 then return A.shield==true end
+ if sub>=7 then return A.relic==sub end
+ local max=A.max; if A.at40 and C.Level()>=40 then max=A.at40 end
+ return sub>=1 and sub<=max
 end
 function Gear:Score(item,slot)
  local id=C.ItemID(item)
@@ -90,8 +96,8 @@ function Gear:Upgrade(id,eq,required)
   if mainScore==nil or offScore==nil then return nil,"pending" end
   local best=-math.huge
   if loc~="INVTYPE_WEAPONOFFHAND" and loc~="INVTYPE_HOLDABLE" then best=mainScore+(mh.loc=="INVTYPE_2HWEAPON" and 0 or oh.score) end
-  -- Classic Hunter dual wield at 20; proficiency is not inferred from score.
-  if C.Level()>=20 and loc~="INVTYPE_WEAPONMAINHAND" and mh.loc~="INVTYPE_2HWEAPON" then best=math.max(best,mh.score+offScore) end
+  -- Dual wield by class (rogue 10, warrior/hunter 20); proficiency is not inferred from score.
+  if C.CanDualWield() and loc~="INVTYPE_WEAPONMAINHAND" and mh.loc~="INVTYPE_2HWEAPON" then best=math.max(best,mh.score+offScore) end
   if best==-math.huge then return nil,"configuration" end
   sc=best
  else

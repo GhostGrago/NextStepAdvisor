@@ -36,7 +36,6 @@ local function contains(mask,bit)
   if not mask or mask==0 then return true end
   return math.floor(mask/bit)%2==1
 end
-local hunterNames={Hunter=true,HUNTER=true,["猎人"]=true}
 function Q:Prerequisites(single,group)
   local unknown=false
   if type(single)=="table" and #single>0 then
@@ -200,16 +199,17 @@ function Q:Eligibility(id,base,active)
   local side=tostring(b.side or ""):lower()
   if side~="" and side~="both" and side~="neutral" and side~=(fac=="Horde" and "h" or "a") then flags.faction=true end
   local rc=q and q.requiredClasses
-  if rc and not contains(rc,4) then flags.otherClass=true end
+  local myBit=C.ClassBit()
+  if rc and myBit and not contains(rc,myBit) then flags.otherClass=true end
   if type(b.className)=="string" and b.className~="" then
     local yes=false
     for token in b.className:gsub("、","/"):gmatch("[^/,%s]+") do
-      if hunterNames[token] or token:lower()=="hunter" then yes=true end
+      if C.IsMyClass(token) then yes=true end
     end
     if not yes then flags.otherClass=true end
   end
   if type(b.classes)=="table" and #b.classes>0 then
-    local yes=false; for _,cls in ipairs(b.classes) do if hunterNames[cls] or tonumber(cls)==3 then yes=true end end
+    local yes=false; for _,cls in ipairs(b.classes) do if C.IsMyClass(cls) then yes=true end end
     if not yes then flags.otherClass=true end
   end
   local races=q and tonumber(q.requiredRaces)

@@ -38,7 +38,8 @@ function A:AbandonHint(res,log)
       local reason,rank
       local meta=ns.AdapterQuestie:GetQuest(c.questId)
       local rc=meta and tonumber(meta.requiredClasses)
-      if rc and rc>0 and math.floor(rc/4)%2~=1 then reason,rank="非猎人",0
+      local myBit=ns.Compat.ClassBit()
+      if rc and rc>0 and myBit and math.floor(rc/myBit)%2~=1 then reason,rank="非本职业",0
       elseif ns.AdapterQuestie:IsReady() and not meta then reason,rank="Forever 未收录",1
       elseif f.failed then reason,rank="已失败",1
       elseif f.gray then reason,rank="灰色/经验大减",2

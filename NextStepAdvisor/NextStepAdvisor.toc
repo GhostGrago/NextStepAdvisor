@@ -1,9 +1,9 @@
 ## Interface: 16001
 ## Title: NextStepAdvisor
 ## Title-zhCN: 下一步建议
-## Notes-zhCN: 猎人练级 1-60，经验优先的只读下一步建议。
+## Notes-zhCN: 全职业 1-60 练级，经验优先的只读下一步建议。
 ## Author: Kai (personal)
-## Version: 0.6.18
+## Version: 0.7.0
 ## OptionalDeps: Questie, RXPGuides, GearInsight_Forever, GearInsight_Forever_Plan, XR_DungeonGuide, Pawn, DungeonsForever, ForeverDungeonRoutes, RurutiaSuite, BtWQuests, DBM-Core
 ## SavedVariablesPerCharacter: NextStepAdvisorDB
 

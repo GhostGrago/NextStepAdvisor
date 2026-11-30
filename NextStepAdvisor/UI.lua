@@ -7,7 +7,7 @@ local rendered={}
 local collapsed={settings={},help={commands=true}} -- session-only fold state
 local ROW_H,NROWS,W,H=22,18,620,530
 local ARROW_MARK="|TInterface\\Minimap\\MinimapArrow:12:12|t"
-local labels={done="已完成",failed="失败",otherClass="非猎人，已排除",faction="阵营不符",levelLow="等级未到",
+local labels={done="已完成",failed="失败",otherClass="非本职业，已排除",faction="阵营不符",levelLow="等级未到",
  prereq="前置未完成",exclusive="互斥任务",unverified="资格未核实",missing="数据未收录/疑似差异",hidden="RXP 隐藏或显示条件未知",
  notAccepted="未接取",statusUnknown="日志完成/失败状态未知",gray="经验大减（约）",urgent="即将/已经掉经验",xpUnknown="经验未知",
  rxpSkipped="RXP 跳过",abandoned="最后记录为放弃",missed="路线漏做",
@@ -398,7 +398,7 @@ local function buildLines()
  elseif tab=='abandon' then buildAbandon();return end
  local r=ns.Advisor.result
  if not r then add("暂无结果；点“刷新建议”或 /nsa refresh 手动刷新。",nil,"status"); return end
- if not ns.isHunter or (r.level or 0)>=60 then add("范围提示：面向猎人 1–60 练级，当前仅供参考。",nil,"status") end
+ if (r.level or 0)>=60 then add("范围提示：面向 1–60 练级，满级后仅供参考。",nil,"status") end
  if not ns.AdapterQuestie:IsReady() then add("Questie 未就绪；未知资格任务不计副本经验。",nil,"status") end
  if ns.db.debug then
   add("等级 "..tostring(r.level).." | "..tostring(r.logSource).." | 装备："..ns.Gear:Source(),nil,"debug")

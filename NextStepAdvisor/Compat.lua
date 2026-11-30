@@ -18,6 +18,42 @@ function C.Now()
   return (type(os)=="table" and type(os.time)=="function" and os.time()) or 0
 end
 function C.Level() return tonumber(UnitLevel("player")) or 1 end
+-- 0.7.0: class-aware rules (was hunter-only). Classic class IDs and proficiencies.
+local CLASS_ID={WARRIOR=1,PALADIN=2,HUNTER=3,ROGUE=4,PRIEST=5,SHAMAN=7,MAGE=8,WARLOCK=9,DRUID=11}
+local CLASS_ZH={WARRIOR="战士",PALADIN="圣骑士",HUNTER="猎人",ROGUE="潜行者",PRIEST="牧师",SHAMAN="萨满祭司",MAGE="法师",WARLOCK="术士",DRUID="德鲁伊"}
+local CLASS_EN={WARRIOR="Warrior",PALADIN="Paladin",HUNTER="Hunter",ROGUE="Rogue",PRIEST="Priest",SHAMAN="Shaman",MAGE="Mage",WARLOCK="Warlock",DRUID="Druid"}
+local function set(...) local t={}; for _,v in ipairs({...}) do t[v]=true end; return t end
+-- Weapon subclasses: 0 1H axe,1 2H axe,2 bow,3 gun,4 1H mace,5 2H mace,6 polearm,7 1H sword,8 2H sword,10 staff,13 fist,15 dagger,16 thrown,18 crossbow,19 wand.
+C.CLASS_WEAPONS={
+ WARRIOR=set(0,1,2,3,4,5,6,7,8,10,13,15,16,18),PALADIN=set(0,1,4,5,6,7,8),
+ HUNTER=set(0,1,2,3,6,7,8,10,13,15,16,18),ROGUE=set(2,3,4,7,13,15,16,18),
+ PRIEST=set(4,10,15,19),SHAMAN=set(0,1,4,5,10,13,15),MAGE=set(7,10,15,19),
+ WARLOCK=set(7,10,15,19),DRUID=set(4,5,10,13,15)}
+-- Armor: best base type (1 cloth,2 leather,3 mail,4 plate), the upgrade at 40, shield, relic subclass.
+C.CLASS_ARMOR={
+ WARRIOR={max=3,at40=4,shield=true},PALADIN={max=3,at40=4,shield=true,relic=7},
+ HUNTER={max=2,at40=3},SHAMAN={max=2,at40=3,shield=true,relic=9},ROGUE={max=2},DRUID={max=2,relic=8},
+ PRIEST={max=1},MAGE={max=1},WARLOCK={max=1}}
+function C.PlayerClass()
+ local _,tok,id=C.Call(UnitClass,"player")
+ return tok,tonumber(id) or CLASS_ID[tok or ""]
+end
+function C.ClassBit() local _,id=C.PlayerClass(); return id and 2^(id-1) or nil end
+function C.ClassName() local tok=C.PlayerClass(); return CLASS_ZH[tok or ""] or "本职业" end
+-- Does a class label from quest data (zh / en / token / numeric id) name the player's class?
+function C.IsMyClass(label)
+ local tok,id=C.PlayerClass()
+ if not tok then return true end
+ if tonumber(label) then return tonumber(label)==id end
+ label=tostring(label or "")
+ return label==tok or label==CLASS_ZH[tok] or label:lower()==(CLASS_EN[tok] or ""):lower()
+end
+function C.CanDualWield()
+ local tok=C.PlayerClass(); local lvl=C.Level()
+ if tok=="ROGUE" then return lvl>=10 end
+ if tok=="WARRIOR" or tok=="HUNTER" then return lvl>=20 end
+ return false
+end
 function C.Loaded(n) return C.Call((C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded,n)==true end
 function C.Version(n) return C.Call((C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata,n,"Version") or "unknown" end
 function C.GetItemInfo(x)

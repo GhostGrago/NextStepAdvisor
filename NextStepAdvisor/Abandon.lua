@@ -11,7 +11,7 @@ AB.DROP,AB.KEEP,AB.WATCH=DROP,KEEP,WATCH
 AB.MAX_LOG=50
 -- Weights (positive = keep, negative = drop). score>=KEEP_AT -> 保留, <=DROP_AT -> 可放弃.
 AB.KEEP_AT,AB.DROP_AT=2,-3
--- Rewards: 0 none, 1 items the hunter cannot use, 2 usable, 3 usable blue+. nil unknown.
+-- Rewards: 0 none, 1 items this class cannot use, 2 usable, 3 usable blue+. nil unknown.
 function AB:Rewards(id,logIndex)
   local hit=self.rewardCache[id]
   if hit then return hit.rating,hit.best end
@@ -72,12 +72,13 @@ function AB:Evaluate(q,c,pack,groupIntent,xpMax)
   e.npc=npc
   if kind=="item" then add(3,"由物品开始，放弃后难以重接")
   elseif kind then add(0,"可到 "..(npc or "原接取处").." 重接") end
-  -- Rewards (Hunter-usable counts as better).
+  -- Rewards (usable by the player's class counts as better).
   local rating,best=self:Rewards(id,q.logIndex)
   e.reward=rating
-  if rating==3 then add(3,"奖励猎人可用（"..tostring(best or "蓝装").."）")
-  elseif rating==2 then add(2,"奖励猎人可用"..(best and ("（"..best.."）") or ""))
-  elseif rating==1 then add(0,"奖励猎人用不上")
+  local who=C.ClassName()
+  if rating==3 then add(3,"奖励"..who.."可用（"..tostring(best or "蓝装").."）")
+  elseif rating==2 then add(2,"奖励"..who.."可用"..(best and ("（"..best.."）") or ""))
+  elseif rating==1 then add(0,"奖励"..who.."用不上")
   elseif rating==0 then add(-1,"没有物品奖励") end
   -- XP and colour vs level.
   local xp=tonumber(c.xp)
