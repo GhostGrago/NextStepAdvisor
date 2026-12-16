@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+tools/cache*/
+*.html
+*.tmp
+*.log
+WoWCombatLog*.txt
+**/SavedVariables/
+**/NextStepAdvisor.lua
+*.bak
+*.zip

@@ -1,47 +1,13 @@
 ## Interface: 16001
 ## Title: NextStepAdvisor
-## Title-zhCN: 下一步建议
-## Notes-zhCN: 全职业 1-60 练级，经验优先的只读下一步建议。
+## Title-zhCN: NSA 满级助手
+## Notes-zhCN: 装备背包、专业冷却、团本进度和战斗复盘
 ## Author: Kai (personal)
-## Version: 0.7.0
-## OptionalDeps: Questie, RXPGuides, GearInsight_Forever, GearInsight_Forever_Plan, XR_DungeonGuide, Pawn, DungeonsForever, ForeverDungeonRoutes, RurutiaSuite, BtWQuests, DBM-Core
+## Version: 0.8.0
 ## SavedVariablesPerCharacter: NextStepAdvisorDB
 
-Compat.lua
-Data_Fallback.lua
-DungeonKeys.lua
-Adapters\GearInsight.lua
-Adapters\Questie.lua
-Adapters\RXP.lua
-Adapters\XR.lua
-Adapters\Pawn.lua
-Adapters\DungeonsForever.lua
-Adapters\ForeverDungeonRoutes.lua
-Geo.lua
-Gear.lua
-Quests.lua
-RXPCheck.lua
-Dungeons.lua
-Rank.lua
-Advisor.lua
-ExternalAdvice.lua
-Abandon.lua
-TaskLedger.lua
-Bundles.lua
-DungeonPrompt.lua
-Supplies.lua
-Arrow.lua
-Overlay.lua
-TelemetrySources.lua
-Telemetry.lua
-Cooldowns.lua
-DungeonAdvice.lua
-DungeonPlan.lua
-Snapshot.lua
-Export.lua
-Data_Routes.lua
-Routes.lua
-Settings.lua
-UI.lua
-Minimap.lua
 Core.lua
+Cooldowns.lua
+Snapshot.lua
+RaidLog.lua
+CombatReview.lua

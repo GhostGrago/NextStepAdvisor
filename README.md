@@ -1,25 +1,32 @@
-# NextStepAdvisor（下一步建议）
+# NextStepAdvisor · 满级助手 0.8.0
 
-魔兽世界：无限服（1.60 客户端）全职业 1–60 练级助手插件（0.7.0 起不再只限猎人）。只读游戏信息，不自动操作。
-它把角色的等级、任务、装备、背包、专业冷却记到本地存档，方便桌面 AI 读取后给出升级路线、任务取舍和装备建议。
+面向《魔兽世界：无限》国服 1.60 的九职业满级插件和可选的本地复盘工具。游戏内记录装备、背包、专业冷却、团本进度和首领战现场状态，桌面端生成离线 HTML。
 
-## 安装
-1. 点右边 **Releases** 下载最新的 `NextStepAdvisor_x.y.z.zip`（或者点绿色 **Code → Download ZIP**）。
-2. 解压，把 `NextStepAdvisor` 文件夹整个放进：
-   `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\`
-   放好后应是 `...\AddOns\NextStepAdvisor\NextStepAdvisor.toc`（别多套一层文件夹）。
-3. 角色选择界面左下「插件」里确认勾上「下一步建议」，必要时勾「加载过期插件」。
-4. 进游戏输入 `/nsa` 能打开窗口就装好了。
+**升级注意**：从 0.7.0 升级后不再提供练级任务、路线导航、箭头或旧面板。仍需要它们可使用 [v0.7.0](https://github.com/GhostGrago/NextStepAdvisor/tree/v0.7.0)。备份原插件和角色存档，退出游戏后替换插件目录，不要删除 WTF。旧任务历史不主动清空。
 
-## 把数据交给 AI
-插件只在**下线或 /reload** 时把数据写进本地文件：
-1. 正常玩一会儿，然后 `/reload` 或下线。
-2. 文件位置：
-   `C:\Program Files (x86)\World of Warcraft\_forever_\WTF\Account\<账号文件夹>\<服务器编号>\<角色名>\SavedVariables\NextStepAdvisor.lua`
-3. 让能读本地文件的 AI（比如 Claude Code 桌面版）读这个文件；或者把文件发给朋友分析。
-   文件里只有游戏数据，没有账号密码。
+## 安装与使用
 
-插件原理和给 AI 的说明见 [AI_GUIDE.md](AI_GUIDE.md)。
+1. 下载 [v0.8.0 源码 ZIP](https://github.com/GhostGrago/NextStepAdvisor/archive/refs/tags/v0.8.0.zip)，解压后仅复制内部的 NextStepAdvisor 文件夹到游戏版本目录下的 Interface/AddOns/。确认 NextStepAdvisor.toc 就在该文件夹内。重启客户端。
+2. 开启游戏设置里的高级战斗日志。输入 `/nsa` 检查版本，`/nsar` 查看录制状态。默认在团本开始记录，不会主动关闭进入时已由其他工具开启的录制。
+3. 打完首领后输入 `/nsar stats` 看最近一次采样，`/reload` 将存档写到本地。
+4. 可选：保留 tools 文件夹在可写位置，安装 Python 3.10+。Windows 双击 review.cmd 或运行 `python tools/review.py --open`。watch.cmd 每分钟检查文件变化，已打开的报告需刷新。非默认路径请先设置环境变量 NSA_GAME_DIR 指向含 Logs 和 WTF 的游戏版本目录。例如 PowerShell：`$env:NSA_GAME_DIR="D:\World of Warcraft\_forever_"`。
 
-## 更新
-有新版本时重新下载，把 `AddOns\NextStepAdvisor` 整个文件夹替换掉即可（存档在 WTF 里，不会丢）。
+| 指令 | 功能 |
+| --- | --- |
+| /nsa save | 采集装备和背包（重载或下线后落盘） |
+| /nsa cd | 筛盐器、奥金转化冷却 |
+| /nsacd | 团本进度和重置时间 |
+| /nsar raid、/nsar all、/nsar off | 仅团本、含五人本、停止自动接管及采样 |
+| /nsar list、/nsar stats | 最近战斗、现场样本 |
+
+## 战斗数据怎么读
+
+- 全职业：按职业查看 DPS、本体伤害、有效治疗、HPS、承伤、打断、驱散、死亡。个人对比优先同职业且三系点数相同的玩家，点数相同不代表天赋节点或职责相同。
+- 每秒采样：移动、主资源低于 20%、是否选中目标、目标变更，以及职业对应的两个代表技能的射程。友方治疗技能只统计友方目标。无法读取时显示未知。技能范围不是精确码数；低怒气或低能量不代表失误。
+- 猎人的钉刺、射击对比为附加项目。治疗统计不含吸收盾，死亡回看不是完整死亡归因。记录失败尝试不等于丢失施法次数。
+- 无第三方插件也可看基础报告。Polestar 本地数据可选，用来还原天赋；ForeverLevelingBiS 可选，用来显示中文物品名称。仅支持可识别的 Forever v22 文本日志；只纳入同一文件内完整的首领战。
+- 数据保留在本机。不要公开上传角色存档、日志、缓存或含队友名字的战报。详情见 [数据说明](AI_GUIDE.md)。
+
+## 开发验证
+
+`python -m unittest discover -s tests` 使用合成日志。另安装 lupa 可执行 `python tests/check_lua.py` 测试九职业 Lua 事件。模拟结果不等于九职业实机验证。

@@ -12,7 +12,7 @@ CD.list={
 }
 local bySpell={}; for _,e in ipairs(CD.list) do bySpell[e.spell]=e end
 
-local function now() return tonumber(C.Call(GetServerTime)) or tonumber(C.Call(time)) or 0 end
+local function now() return tonumber((C.Call(GetServerTime))) or tonumber((C.Call(time))) or 0 end
 local function store()
  if type(ns.db)~="table" then return nil end
  if type(ns.db.cooldowns)~="table" then ns.db.cooldowns={} end
@@ -25,12 +25,16 @@ local function fmt(sec)
 end
 
 -- Live remaining seconds from the client, or nil if the client cannot tell.
+local function hidden(v)
+ return type(issecretvalue)=="function" and issecretvalue(v)
+end
 local function liveRemaining(e)
  local start,duration
  if e.item then
   local fn=(C_Container and C_Container.GetItemCooldown) or GetItemCooldown
   start,duration=C.Call(fn,e.item)
-  local have=tonumber(C.Call(GetItemCount,e.item)) or 0
+  if hidden(start) or hidden(duration) then return nil end
+  local have=tonumber((C.Call(GetItemCount,e.item))) or 0
   if not (tonumber(duration) and duration>2) then
    -- 0 duration is only trustworthy when the tool is in the bags.
    if have>0 then return 0 end
@@ -43,17 +47,31 @@ local function liveRemaining(e)
    local info=C.Call(C_Spell.GetSpellCooldown,e.spell)
    if type(info)=="table" then start,duration=info.startTime,info.duration end
   end
+  if hidden(start) or hidden(duration) then return nil end
   if start==nil then start,duration=C.Call(GetSpellCooldown,e.spell) end
-  if not (tonumber(duration) and duration>2) then return 0 end
+  if hidden(start) or hidden(duration) or not tonumber(duration) then return nil end
+  if duration<=2 then return 0 end
  end
- local t=tonumber(C.Call(GetTime)) or 0
- return math.max(0,(start+duration)-t)
+ local t=tonumber((C.Call(GetTime))) or 0
+ local rem=(start+duration)-t
+ -- 0.7.1: a cooldown started before the PC's uptime counter wrapped (or before a reboot)
+ -- reports start one 2^32 ms (~49.7 days) too late; remaining can never exceed duration.
+ local WRAP=2^32/1000
+ local n=0
+ while rem>duration+60 and n<4 do rem=rem-WRAP; n=n+1 end
+ if rem>duration+60 then return nil end
+ return math.max(0,rem)
 end
 
 -- Returns state table {known, readyAt, source}
+-- 0.7.2: the old one-time seed (used=1795428300) was written into every character's save,
+-- so a character that never learned the profession showed a fake timer. Drop it unless live data exists.
+local SEED_USED=1795428300
 function CD:State(e)
  local s=store(); local rec=s and s[e.key]
- local live=liveRemaining(e)
+ local ok,live=pcall(liveRemaining,e)
+ if not ok then live=nil end
+ if live==nil and type(rec)=="table" and tonumber(rec.used)==SEED_USED then s[e.key]=nil; rec=nil end
  -- 0.6.17: right after a cast the API can still report 0 for a moment; a fresh use record wins.
  if live==0 and type(rec)=="table" and tonumber(rec.used) and now()-rec.used<15 and tonumber(rec.readyAt) and rec.readyAt>now() then
   return {known=true,readyAt=rec.readyAt,source="record"}
@@ -71,10 +89,8 @@ end
 
 function CD:Line(e)
  local st=self:State(e)
- if not st.known then
-  if e.item then return e.name..": |cffaaaaaa未知（把"..e.name.."放进背包一次）|r" end
-  return e.name..": |cffaaaaaa未学会或未记录|r"
- end
+ -- 0.7.2: not learned / never used on this character -> say nothing about it.
+ if not st.known then return nil end
  local left=st.readyAt-now()
  if left<=0 then return e.name..": |cff33ff33可以做了！|r（"..e.hint.."）" end
  local tag=(st.source=="live") and "" or "（按上次使用推算）"
@@ -86,14 +102,24 @@ function CD:Summary()
  local out={}
  for _,e in ipairs(self.list) do
   local st=self:State(e)
-  out[e.key]={name=e.name,known=st.known,readyAt=st.readyAt,source=st.source,
-   readyNow=st.known and (st.readyAt-now())<=0 or nil}
+  if st.known then
+   out[e.key]={name=e.name,known=true,readyAt=st.readyAt,source=st.source,
+    readyNow=(st.readyAt-now())<=0 or nil}
+  end
  end
  return out
 end
 
-function CD:PrintAll()
- for _,e in ipairs(self.list) do ns.Print(self:Line(e)) end
+function CD:KnownList()
+ local out={}
+ for _,e in ipairs(self.list) do if self:State(e).known then out[#out+1]=e end end
+ return out
+end
+
+function CD:PrintAll(explicit)
+ local n=0
+ for _,e in ipairs(self.list) do local l=self:Line(e); if l then ns.Print(l); n=n+1 end end
+ if n==0 and explicit then ns.Print("这个角色没有学会或用过筛盐器、奥金转化。") end
 end
 
 -- Ready announcements ----------------------------------------------------------
@@ -123,9 +149,6 @@ if ev then
    if e then local s=store(); if s then s[e.key]={readyAt=now()+e.dur,used=now(),source="record"} end end
   end
   if event=="PLAYER_LOGIN" then
-   -- One-time seed: the user used the Salt Shaker around 2026-11-23 03:05 (before 0.6.12 existed).
-   local s=store()
-   if s and s.salt==nil then s.salt={readyAt=1795428300+255571,used=1795428300,source="record"} end
    CD:CheckReady(true)
    if not C.After(8,function() CD:PrintAll() end) then CD:PrintAll() end
   end
@@ -134,9 +157,6 @@ if ev then
   acc=acc+(tonumber(dt) or 0); if acc<30 then return end; acc=0
   if ns.db then
    CD:CheckReady(false)
-   -- 0.6.17: the 专业冷却 lines are static text; re-render the open panel so the countdown moves.
-   local ui=ns.UI
-   if ui and ui.frame and ui.frame:IsShown() and ns.db.lastTab=="advice" and ns.db.sections and ns.db.sections.cooldowns then pcall(ui.Refresh,ui) end
   end
  end)
 end
