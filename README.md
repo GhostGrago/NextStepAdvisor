@@ -1,14 +1,15 @@
 <p align="center">
-  <img src="docs/images/banner.svg" width="100%" alt="NextStepAdvisor 满级助手 · 九职业 · 团本记录 · 本地复盘">
+  <img src="docs/images/banner.svg" width="100%" alt="NextStepAdvisor 双模式角色助手 · 小号练级 · 满级复盘">
 </p>
 
 <p align="center">
   <strong>《魔兽世界：无限》国服的角色助手与离线战斗报告</strong><br>
-  游戏内查团本 CD，战斗后看职业对比、技能使用和死亡前发生了什么。
+  小号看任务与升级建议，满级查团本进度。打完首领，再用本地战报复盘。
 </p>
 
 <p align="center">
-  <a href="https://github.com/GhostGrago/NextStepAdvisor/archive/refs/tags/v0.8.0.zip"><strong>下载稳定版 v0.8.0</strong></a>　·　
+  <a href="https://github.com/GhostGrago/NextStepAdvisor/archive/refs/tags/v0.8.1.zip"><strong>下载 v0.8.1</strong></a>　·　
+  <a href="#双模式">双模式</a> ·
   <a href="#快速开始">快速开始</a>　·　
   <a href="#战报预览">战报预览</a>　·　
   <a href="CHANGELOG.md">更新记录</a>　·　
@@ -17,7 +18,15 @@
 
 ---
 
-**只想查进度？** 装游戏插件即可。**想复盘整场战斗？** 再用随包附带的桌面工具生成 HTML 报告。两者都在本地运行，不需要注册账号或上传日志。
+## 双模式
+
+![自动模式：1–59 级加载练级扩展，60 级仅加载主插件；每个角色可独立切换](docs/images/modes.png)
+
+**同一套插件，每个角色单独设置。** 安装练级扩展后，小号默认开启任务和副本建议。达到 60 级后，下次重载或登录就会切回精简模式。两个模式都能记录战斗，不需要为了切换角色反复安装。
+
+- **练小号**：输入 `/nsa` 打开建议面板，`/nsa stats` 查看经验统计。导航箭头和悬浮窗默认关闭，任务整理需手动确认。
+- **打团本**：输入 `/nsacd` 查进度，`/nsar stats` 看最近一场首领战的移动、资源和射程。
+- **按需选择**：输入 `/nsa level` 查看当前模式。满级还想清任务？用 `/nsa level on`，再输入 `/reload`。不影响其他角色。
 
 | 游戏内 · Lua 插件 | 桌面端 · Python 报告 |
 | --- | --- |
@@ -31,28 +40,19 @@
 
 ### 1 · 安装游戏插件
 
-下载 [v0.8.0 压缩包](https://github.com/GhostGrago/NextStepAdvisor/archive/refs/tags/v0.8.0.zip) 并解压。退出游戏，把里面的 **`NextStepAdvisor`** 文件夹复制到 `_forever_\Interface\AddOns\`。检查目录层级：
+下载 [v0.8.1 压缩包](https://github.com/GhostGrago/NextStepAdvisor/archive/refs/tags/v0.8.1.zip) 并解压。退出游戏，在解压后的项目目录里找到下面两个文件夹，**并排**复制到 `_forever_\Interface\AddOns\`，不要把整个 ZIP 外层目录放进去。
 
 ```text
-_forever_/
-└── Interface/
-    └── AddOns/
-        └── NextStepAdvisor/
-            ├── NextStepAdvisor.toc
-            ├── Core.lua
-            └── …
+_forever_/Interface/AddOns/
+├── NextStepAdvisor/                    主插件，必装
+│   └── NextStepAdvisor.toc
+└── NextStepAdvisor_Leveling/           练级扩展，可选
+    └── NextStepAdvisor_Leveling.toc
 ```
 
-重启游戏，勾选 **NextStepAdvisor**。输入 `/nsa info`（0.8.0 用 `/nsa`） 查看版本，输入 `/nsacd` 查询团本进度。
+重启客户端，在插件列表启用 **NSA 角色助手**。需要练小号时，确认 **NSA 练级扩展** 也已安装且未被禁用。输入 `/nsa info` 查看版本，输入 `/nsa level` 查看当前角色的加载状态。
 
-### 可选 · 小号练级（0.8.1 分支）
-
-**稳定版 0.8.0 ZIP 不含本扩展。** 使用 0.8.1 时，请把同一版本的 `NextStepAdvisor` 和 `NextStepAdvisor_Leveling` 两个文件夹并排放入 AddOns，重启游戏。只安装主插件时仍可使用团本功能。升级前备份旧插件和角色存档，保留 WTF。
-
-- 默认按角色自动选择：1–59 级加载任务建议、任务整理、升级统计、装备与副本建议；60 级下次重载后不加载练级扩展。
-- `/nsa level` 查看状态。用 `/nsa level on` 强制启用、`/nsa level off` 关闭，或 `/nsa level auto` 恢复自动。切换后输入 `/reload`。不同角色互不影响。
-- 练级模式下 `/nsa` 打开面板，`/nsa stats` 看练级统计，`/nsa snapshot` 采集任务与经验。箭头、悬浮窗默认关闭，分别用 `/nsa arrow`、`/nsa overlay` 切换。任务整理仍需手动选择并确认。
-- 练级扩展不会接管主插件的战斗记录。主快照和团本 CD 保持在原位置，练级快照在角色存档的 `leveling.analysisSnapshot` 下。
+> 只想查团本进度？只装主插件即可，无需 Python。升级时先备份旧插件和角色存档，替换插件目录并保留 WTF。桌面战报工具在压缩包的 `tools` 里，单独放在游戏目录外即可。
 
 ### 2 · 记录一场首领战
 
@@ -82,7 +82,7 @@ python tools/review.py --open
 
 ## 战报预览
 
-以下截图来自 v0.8.0 报告工具，角色名和数字均为模拟数据。
+以下截图来自 v0.8.1 报告工具，角色名和数字均为模拟数据。
 
 ### 全团对照：按职责看表现
 
@@ -92,9 +92,9 @@ python tools/review.py --open
 
 ### 个人复盘：从一次射程问题查起
 
-下图的法师有 **180 次**现场采样，其中 **150 次**能读取寒冰箭射程，**135 次**在射程内，所以覆盖率是 **90%**。剩下 30 次没有可用判断，不会算成超距。移动占比也不等于损失的输出时间。
+下图的牧师在 180 次现场采样中，有 50 次能判断敌方目标是否在惩击射程内，其中 45 次在范围内，覆盖率为 **90%**。快速治疗单独统计友方目标，不能把切换目标的时间算成超距。
 
-![法师现场采样示例：移动、低资源、目标选择与技能射程的有效样本](docs/images/sample.png)
+![牧师现场采样：移动、主资源、目标选择，以及惩击和快速治疗的不同有效样本](docs/images/sample.png)
 
 每个职业选取两个代表技能。治疗技能只检查友方目标，攻击技能只检查敌方目标。猎人另有毒蛇钉刺跳数和长间隔对照。
 
@@ -102,7 +102,10 @@ python tools/review.py --open
 
 | 指令 | 用途 |
 | --- | --- |
-| `/nsa info` | 查看版本和帮助（0.8.1） |
+| `/nsa info` · `/nsa level` | 查看版本和帮助 · 查看练级模式 |
+| `/nsa level auto` · `on` · `off` | 自动 · 强制加载 · 不加载；切换后输入 `/reload` |
+| `/nsa` · `/nsa stats` · `/nsa snapshot` | 练级面板 · 经验统计 · 采集任务和经验（需加载扩展） |
+| `/nsa arrow` · `/nsa overlay` | 切换箭头和悬浮窗（需加载扩展） |
 | `/nsa save` | 更新装备、背包快照；重载或下线后写入本地 |
 | `/nsa cd` | 查询筛盐器、奥金转化的专业冷却 |
 | `/nsacd` | 查询团本锁定和重置时间 |
@@ -112,6 +115,13 @@ python tools/review.py --open
 | `/nsar list` · `/nsar stats` | 最近战斗记录 · 最近一次现场采样 |
 
 ## 常见问题
+
+<details>
+<summary>为什么小号输入 /nsa 只看到文字帮助？</summary>
+
+先用 `/nsa level` 检查模式。如果是关闭状态，输入 `/nsa level auto` 后重载。若仍未加载，请检查两个插件目录是否平级、扩展是否启用。首次添加新插件目录后要重启客户端，单独重载不一定能识别。
+
+</details>
 
 <details>
 <summary>为什么有伤害数据，却没有现场采样？</summary>
@@ -140,7 +150,7 @@ python tools/review.py --open
 
 **数据留在本机。** 分享报告或提交问题前，请先隐去角色名、队友信息和本地路径。不要把原始日志、WTF 存档、缓存或完整战报发到公开仓库。
 
-[数据字段与匹配规则](AI_GUIDE.md) · [插件源码](NextStepAdvisor/) · [报告工具](tools/review.py) · [测试用例](tests/)
+[数据字段与匹配规则](AI_GUIDE.md) · [主插件](NextStepAdvisor/) · [练级扩展](NextStepAdvisor_Leveling/) · [报告工具](tools/review.py) · [测试用例](tests/)
 
 ```bash
 # 合成战斗日志测试，仅需 Python 标准库
@@ -149,4 +159,5 @@ python -m unittest discover -s tests
 # 可选：安装 Lua 运行环境并运行九职业模拟
 python -m pip install lupa
 python tests/check_lua.py
+python tests/check_leveling.py
 ```

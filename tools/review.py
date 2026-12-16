@@ -1,4 +1,4 @@
-"""NSA 0.8.0 offline review for Forever combat log v22."""
+"""NSA 0.8.1 offline review for Forever combat log v22."""
 import csv, re, json, time, sys, os, webbrowser
 from pathlib import Path
 from datetime import datetime
@@ -191,7 +191,7 @@ def report(data):
     index=probes()
     h=['''<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>NSA 战斗复盘</title>
 <style>body{background:#101824;color:#e8eef6;font:15px/1.65 system-ui;margin:3% auto;width:94%;max-width:1180}h1,h3,b,summary{color:#65debd}section{padding:18px;background:#192636;border-radius:14px;margin:20px 0}div{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:7px 11px;text-align:right;border-bottom:1px solid #314456}td:first-child,th:first-child{text-align:left}th{color:#a7c2dc}tr:hover{background:#283e54}p{color:#bed1e3}summary{cursor:pointer;padding:6px}details{border-top:1px solid #334859}a{color:#96c6ff}</style>
-<h1>NSA 0.8.0 / 战斗复盘</h1><p>按日志本地时间 · 战斗总时长计算 DPS，扣过量并合并可识别宠物。仅统计对生物伤害。本体按首领同名匹配，多目标或异名战请看总伤。缺少高级日志时天赋、装备和宠物归属可能不全。仅收录同一文件内起止完整的战斗。</p>''']
+<h1>NSA 0.8.1 / 战斗复盘</h1><p>按日志本地时间 · 战斗总时长计算 DPS，扣过量并合并可识别宠物。仅统计对生物伤害。本体按首领同名匹配，多目标或异名战请看总伤。缺少高级日志时天赋、装备和宠物归属可能不全。仅收录同一文件内起止完整的战斗。</p>''']
     h.append(' · '.join(f'<a href="#b{i}">{e(a["name"])} {e(a["start"][:16])}</a>' for i,a in enumerate(data)))
     prev={}
     for i,a in reversed(list(enumerate(data))):
