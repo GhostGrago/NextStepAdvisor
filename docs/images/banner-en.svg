@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">NextStepAdvisor · Leveling and raid companion</title>
+  <desc id="desc">A trail across a mountain skyline. Leveling, raid logs and offline reports.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".5">
+      <stop stop-color="#0b1425"/><stop offset=".55" stop-color="#12253b"/><stop offset="1" stop-color="#30577b"/>
+    </linearGradient>
+    <radialGradient id="halo"><stop stop-color="#acf8ed" stop-opacity=".36"/><stop offset="1" stop-color="#3fd7c8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="moon" x2=".2" y2="1"><stop stop-color="#fff3c9"/><stop offset="1" stop-color="#ff987e"/></linearGradient>
+    <linearGradient id="trail"><stop stop-color="#69fbd2" stop-opacity="0"/><stop offset=".4" stop-color="#69fbd2"/><stop offset="1" stop-color="#ffeda7"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#acf8ed" stroke-opacity=".07"/></pattern>
+    <clipPath id="frame"><rect width="1200" height="320" rx="18"/></clipPath>
+    <path id="star" d="M0 -7L1.5 -1.5 7 0 1.5 1.5 0 7 -1.5 1.5 -7 0 -1.5 -1.5Z"/>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="url(#sky)" d="M0 0H1200V320H0Z"/>
+    <circle cx="975" cy="155" r="302" fill="url(#halo)"/>
+    <path fill="url(#grid)" d="M560 0H1200V320H560Z"/>
+    <g fill="none" stroke="#9eeee0" stroke-opacity=".28">
+      <circle cx="975" cy="155" r="119"/><circle cx="975" cy="155" r="128" stroke-dasharray="2 6"/>
+      <path d="M975 17V49M842 155H869M1081 155H1110"/>
+    </g>
+    <circle cx="975" cy="155" r="88" fill="url(#moon)"/>
+    <g fill="#d7ffef">
+      <use href="#star" x="703" y="76"/><use href="#star" x="1148" y="88"/><use href="#star" x="814" y="125"/>
+      <circle cx="789" cy="48" r="2"/><circle cx="662" cy="135" r="2"/><circle cx="1073" cy="34" r="2"/>
+      <circle cx="748" cy="158" r="1.6"/><circle cx="857" cy="78" r="1.5"/>
+    </g>
+    <path fill="#425e85" d="M537 320L719 196 780 217 873 134 919 183 1007 116 1087 179 1144 128 1200 160V320Z"/>
+    <path fill="#283f65" d="M490 320L680 225 737 239 829 181 866 203 943 130 981 168 1008 149 1093 218 1200 144V320Z"/>
+    <path fill="#10283f" d="M366 320L654 257 739 277 867 221 908 229 1009 153 1067 223 1120 202 1200 245V320Z"/>
+    <path fill="#0b192c" d="M0 277L194 265 367 290 563 262 685 306 837 267 907 274 990 243 1077 262 1200 206V320H0Z"/>
+    <path fill="none" stroke="url(#trail)" stroke-width="4" stroke-linejoin="round" d="M512 283L655 248 712 261 774 212 825 232 901 169 939 195 1008 127"/>
+    <g fill="#132b3e" stroke="#89fbd9" stroke-width="3">
+      <circle cx="712" cy="261" r="5"/><circle cx="774" cy="212" r="5"/><circle cx="825" cy="232" r="5"/>
+      <circle cx="901" cy="169" r="5"/><circle cx="939" cy="195" r="5"/>
+    </g>
+    <path d="M1008 112L1023 127 1008 142 993 127Z" stroke="#fff2c4" stroke-width="3" fill="#123347"/>
+    <path d="M1008 121L1014 127 1008 133 1002 127Z" fill="#ffdf8e"/>
+    <g transform="translate(64 249)">
+      <rect width="102" height="32" rx="16" fill="#7aefd2"/>
+      <text x="51" y="22" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#0d2033">v0.8.1</text>
+    </g>
+    <g font-family="Segoe UI,Arial,sans-serif">
+      <path d="M66 65H105" stroke="#6af4c9" stroke-width="4"/>
+      <text x="121" y="71" font-size="17" letter-spacing="4" fill="#81efd4" font-weight="bold">WOW FOREVER  /  LEVELING + RAID</text>
+      <text x="60" y="162" fill="#f6f9ff" font-size="72" letter-spacing="-2.5" font-weight="bold">NextStep<tspan fill="#75efd0">Advisor</tspan></text>
+      <text x="66" y="220" font-size="26" letter-spacing="1" fill="#c8d9e7">Leveling  ·  Raid logs  ·  Offline reports</text>
+    </g>
+  </g>
+</svg>
