@@ -1,0 +1,46 @@
+## Interface: 16001
+## Title: NSA Leveling
+## Title-zhCN: NSA 练级扩展
+## Notes-zhCN: 小号任务、经验、装备与副本建议。按角色加载。
+## Version: 0.8.1
+## Dependencies: NextStepAdvisor
+## LoadOnDemand: 1
+## OptionalDeps: Questie, RXPGuides, GearInsight_Forever, GearInsight_Forever_Plan, XR_DungeonGuide, Pawn, DungeonsForever, ForeverDungeonRoutes, RurutiaSuite, BtWQuests, DBM-Core
+
+Compat.lua
+Data_Fallback.lua
+DungeonKeys.lua
+Adapters\GearInsight.lua
+Adapters\Questie.lua
+Adapters\RXP.lua
+Adapters\XR.lua
+Adapters\Pawn.lua
+Adapters\DungeonsForever.lua
+Adapters\ForeverDungeonRoutes.lua
+Geo.lua
+Gear.lua
+Quests.lua
+RXPCheck.lua
+Dungeons.lua
+Rank.lua
+Advisor.lua
+ExternalAdvice.lua
+Abandon.lua
+TaskLedger.lua
+Bundles.lua
+DungeonPrompt.lua
+Supplies.lua
+Arrow.lua
+Overlay.lua
+TelemetrySources.lua
+Telemetry.lua
+DungeonAdvice.lua
+DungeonPlan.lua
+Snapshot.lua
+Export.lua
+Data_Routes.lua
+Routes.lua
+Settings.lua
+UI.lua
+Minimap.lua
+Core.lua

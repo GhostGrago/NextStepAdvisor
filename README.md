@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  <strong>《魔兽世界：无限》国服的满级助手与离线战斗报告</strong><br>
+  <strong>《魔兽世界：无限》国服的角色助手与离线战斗报告</strong><br>
   游戏内查团本 CD，战斗后看职业对比、技能使用和死亡前发生了什么。
 </p>
 
 <p align="center">
-  <a href="https://github.com/GhostGrago/NextStepAdvisor/archive/refs/tags/v0.8.0.zip"><strong>下载 v0.8.0 ZIP</strong></a>　·　
+  <a href="https://github.com/GhostGrago/NextStepAdvisor/archive/refs/tags/v0.8.0.zip"><strong>下载稳定版 v0.8.0</strong></a>　·　
   <a href="#快速开始">快速开始</a>　·　
   <a href="#战报预览">战报预览</a>　·　
   <a href="CHANGELOG.md">更新记录</a>　·　
@@ -43,9 +43,16 @@ _forever_/
             └── …
 ```
 
-重启游戏，勾选 **NSA 满级助手**。输入 `/nsa` 查看版本，输入 `/nsacd` 查询团本进度。
+重启游戏，勾选 **NextStepAdvisor**。输入 `/nsa info`（0.8.0 用 `/nsa`） 查看版本，输入 `/nsacd` 查询团本进度。
 
-> 从练级版升级？先备份旧插件和角色存档，再替换插件目录，保留 WTF。新版移除了任务建议、路线导航、箭头和旧面板。需要这些功能请使用 [v0.7.0 练级版](https://github.com/GhostGrago/NextStepAdvisor/tree/v0.7.0)。
+### 可选 · 小号练级（0.8.1 分支）
+
+**稳定版 0.8.0 ZIP 不含本扩展。** 使用 0.8.1 时，请把同一版本的 `NextStepAdvisor` 和 `NextStepAdvisor_Leveling` 两个文件夹并排放入 AddOns，重启游戏。只安装主插件时仍可使用团本功能。升级前备份旧插件和角色存档，保留 WTF。
+
+- 默认按角色自动选择：1–59 级加载任务建议、任务整理、升级统计、装备与副本建议；60 级下次重载后不加载练级扩展。
+- `/nsa level` 查看状态。用 `/nsa level on` 强制启用、`/nsa level off` 关闭，或 `/nsa level auto` 恢复自动。切换后输入 `/reload`。不同角色互不影响。
+- 练级模式下 `/nsa` 打开面板，`/nsa stats` 看练级统计，`/nsa snapshot` 采集任务与经验。箭头、悬浮窗默认关闭，分别用 `/nsa arrow`、`/nsa overlay` 切换。任务整理仍需手动选择并确认。
+- 练级扩展不会接管主插件的战斗记录。主快照和团本 CD 保持在原位置，练级快照在角色存档的 `leveling.analysisSnapshot` 下。
 
 ### 2 · 记录一场首领战
 
@@ -95,7 +102,7 @@ python tools/review.py --open
 
 | 指令 | 用途 |
 | --- | --- |
-| `/nsa` | 查看版本和帮助 |
+| `/nsa info` | 查看版本和帮助（0.8.1） |
 | `/nsa save` | 更新装备、背包快照；重载或下线后写入本地 |
 | `/nsa cd` | 查询筛盐器、奥金转化的专业冷却 |
 | `/nsacd` | 查询团本锁定和重置时间 |

@@ -1,9 +1,9 @@
 ## Interface: 16001
 ## Title: NextStepAdvisor
-## Title-zhCN: NSA 满级助手
+## Title-zhCN: NSA 角色助手
 ## Notes-zhCN: 装备背包、专业冷却、团本进度和战斗复盘
 ## Author: Kai (personal)
-## Version: 0.8.0
+## Version: 0.8.1
 ## SavedVariablesPerCharacter: NextStepAdvisorDB
 
 Core.lua
